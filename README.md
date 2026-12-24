@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="qwen-image-local — run Qwen-Image-2.1 text-to-image and photo editing on a 12 GB NVIDIA GPU. This banner was generated and then edited by the model on an RTX 3060." width="100%"/>
+<img src="assets/banner.jpg" alt="qwen-image-local — run Qwen-Image-2.1 text-to-image and photo editing on an NVIDIA GPU. This banner was generated and then edited by the model on an RTX 3060." width="100%"/>
 
 **Language: English · [简体中文](README.zh-CN.md)**
 
@@ -31,7 +31,7 @@
 
 ---
 
-Qwen-Image-2.1 came out on September 20, 2026. It is the first open-weight image model that is genuinely good **and** small: a 7B generator, where most good open models are 10–20B. This repo is the missing piece for people who don't own a 24 GB card: a one-click desktop app and a CLI that install it, fit it into 12 GB of VRAM, and get out of your way.
+Qwen-Image-2.1 came out on September 20, 2026. It is the first open-weight image model that is genuinely good **and** small: a 7B generator, where most good open models are 10–20B. This repo is the missing piece for people who don't own a 24 GB card: a one-click desktop app and a CLI that install it, fit it into 8 GB+ of VRAM, and get out of your way.
 
 <sub>Unofficial. Not affiliated with Alibaba or the Qwen team. The model weights are non-commercial; see [License](#license).</sub>
 
@@ -104,7 +104,7 @@ Qwen-Image-2.1 came out on September 20, 2026. It is the first open-weight image
 </tr>
 </table>
 
-## How it fits in 12 GB
+## How it fits in limited VRAM
 
 The three models don't fit together: text encoder 8.9 GB + image model 6.9 GB + VAE 0.6 GB = 16.4 GB. So they run **one stage at a time, each loaded completely into VRAM**, while the others wait in system RAM. Nothing is split between CPU and GPU, which is what makes low-VRAM setups slow. Verified in the engine log (`loaded completely … full load: True` for all three stages) and by the speed: 1.35 s per step at 1024², which is compute-bound on an RTX 3060.
 
@@ -230,7 +230,7 @@ The compact profile cuts peak VRAM by about 2.5 GB at the same speed and is veri
 
 - **NVIDIA on Windows only.** For AMD, Intel, Apple Silicon or cards under 8 GB, use [nihui/qwenimage-ncnn-vulkan](https://github.com/nihui/qwenimage-ncnn-vulkan): a CLI that runs on any Vulkan GPU by trading speed for memory.
 - **No live preview** while sampling; you see the final image.
-- **No masks or brush.** Local edits are described in words; the model supports masks and marks, the app doesn't expose them yet.
+- **No inpainting masks.** You can draw circles, boxes, arrows or free strokes on reference photos to mark regions for the model, but pixel-level inpainting masks are not exposed yet.
 - **No prompt enhancer.** Qwen's official rewriter is a separate 9B model; it doesn't fit alongside on 12 GB.
 - **Not for commercial use** while the weights stay under the Qwen Research License.
 
