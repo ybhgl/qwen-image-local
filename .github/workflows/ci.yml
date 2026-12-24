@@ -19,4 +19,6 @@ jobs:
       - name: Check UI scripts
         run: |
           node --check app/ui/app.js
+          node --check app/ui/editor.js
           node --check app/ui/i18n.js
+          node --check app/ui/theme.js

@@ -230,7 +230,7 @@ qil bench --suite bench/suite.json --preset max       # 复现公开的基准测
 
 - **仅支持 Windows 上的 NVIDIA。** 如果你用 AMD、Intel、Apple Silicon，或显存不到 8 GB，请用 [nihui/qwenimage-ncnn-vulkan](https://github.com/nihui/qwenimage-ncnn-vulkan)：一个能在任意 Vulkan GPU 上跑的命令行工具，用速度换显存。
 - **采样时没有实时预览**；你看到的是最终成品图。
-- **没有蒙版和画笔。** 局部编辑靠文字描述；模型本身支持蒙版和标记，只是应用还没暴露出来。
+- **没有局部重绘蒙版。** 参考图里已经可以用画笔、圈选、框选和箭头标出要修改的区域，但像素级的局部重绘蒙版暂未提供。
 - **没有提示词扩写。** Qwen 官方的改写器是另一个 9B 模型，在 12 GB 上没法和主模型并存。
 - **权重仍是 Qwen Research License 期间不可商用。**
 
